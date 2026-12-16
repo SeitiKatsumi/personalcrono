@@ -69,6 +69,8 @@ O `captain-definition` usa o `Dockerfile` com build separado da interface e exec
 
 Backups no mesmo servidor protegem contra alguns erros operacionais. Mantenha também cópia externa com acesso restrito e preserve as chaves separadamente. Sem a chave, o arquivo criptografado não pode ser restaurado.
 
+A instalação deste projeto possui [cópia externa automatizada](docs/BACKUP_EXTERNO.md) para o computador preparado, com conta SFTP de leitura exclusiva, chave própria e retenção local de 30 dias. Ela precisa do computador ligado e com o usuário conectado. A [estação local](docs/ESTACAO_LOCAL.md) pode ser iniciada por `Iniciar Meu Personal Crono.cmd`.
+
 ## Verificação
 
 ```powershell

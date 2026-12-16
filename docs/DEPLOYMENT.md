@@ -29,6 +29,6 @@ A integração com o leitor aguarda o endereço, consumidor/token, certificado e
 
 O evento de pista de 17/12 fica em rascunho, sem inscrições reais e com largada/pontos ainda por configurar. Consulte [estação local](ESTACAO_LOCAL.md) para usar o computador sem internet.
 
-As chaves e os acessos não fazem parte do repositório. Há uma cópia local restrita em `.private/` e a configuração da estação em `.env`. Guarde as chaves em um local seguro separado dos backups. A cópia externa inicial foi validada; a continuidade da cópia para um armazenamento externo permanente deve seguir a rotina do responsável, usando o download de backups do painel.
+As chaves e os acessos não fazem parte do repositório. Há uma cópia local restrita em `.private/` e a configuração da estação em `.env`. Guarde as chaves em um local seguro separado dos backups. A cópia externa automática foi configurada neste computador, com uma conta SFTP exclusiva de leitura e retenção local de 30 dias. Ela executa a cada seis horas e ao entrar no Windows; depende do computador ligado, conectado e com este usuário conectado. Os backups do servidor continuam independentes. Consulte [cópia externa](BACKUP_EXTERNO.md).
 
 Não execute deploys, restaurações ou alterações de categorias durante a bateria de cronometragem sem interromper e conferir a operação. Para recuperar dados, siga [backup e recuperação](BACKUP_E_RECUPERACAO.md).

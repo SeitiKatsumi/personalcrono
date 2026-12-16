@@ -113,6 +113,8 @@ O backup inclui cadastros, inscrições, leituras, ajustes, versões publicadas,
 
 Guarde as duas chaves fora do servidor e fora do repositório, em cofre controlado. Sem a chave de backup, os arquivos não podem ser recuperados. Uma cópia no mesmo servidor protege de erros lógicos, mas não protege contra perda do servidor; baixe cópias periodicamente para armazenamento externo independente, com controle de acesso e retenção definida.
 
+Nesta instalação, a cópia externa para o computador preparado já está automatizada a cada seis horas e ao entrar no Windows, usando uma conta SFTP dedicada de leitura. O computador precisa estar ligado, conectado e com o usuário conectado. A retenção local é de 30 dias. Consulte `https://crono.meupersonalmais.com.br/docs/BACKUP_EXTERNO.md` para conferir o agendamento e a última execução.
+
 O procedimento técnico está em [BACKUP_E_RECUPERACAO.md](BACKUP_E_RECUPERACAO.md). Restaure primeiro em um ambiente isolado, usando a mesma versão do código. O restaurador verifica versão, estrutura e integridade antes de inserir dados, exige banco vazio por padrão, invalida sessões e pausa os conectores. Faça um ensaio de restauração antes de cada evento importante.
 
 ## Auditoria e privacidade
