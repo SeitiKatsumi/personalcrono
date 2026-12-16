@@ -1,0 +1,25 @@
+services:
+  crono-local:
+    build: .
+    image: personalcrono:local
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      DATABASE_URL: sqlite:////data/crono.db
+      APP_ENV: local
+      COOKIE_SECURE: "false"
+      APP_ORIGIN: http://localhost,http://127.0.0.1
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Defina ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD forte}
+      SECRET_KEY: ${SECRET_KEY:?Defina SECRET_KEY persistente}
+      BACKUP_ENCRYPTION_KEY: ${BACKUP_ENCRYPTION_KEY:?Defina BACKUP_ENCRYPTION_KEY Fernet}
+      BACKUP_DIR: /data/backups
+      BACKUP_INTERVAL_HOURS: "6"
+      BACKUP_RETENTION_DAYS: "14"
+      EGIX_ALLOWED_HOSTS: ${EGIX_ALLOWED_HOSTS:-}
+      EGIX_ALLOW_HTTP: "false"
+    volumes:
+      - crono-local-data:/data
+volumes:
+  crono-local-data:

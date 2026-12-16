@@ -1,0 +1,16 @@
+.git
+.private
+.venv
+node_modules
+dist
+data
+backups
+test-results
+playwright-report
+__pycache__
+*.pyc
+*.db
+*.sqlite*
+.env
+.env.*
+tests
