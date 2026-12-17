@@ -1140,6 +1140,7 @@ DOCUMENTS = {
     "ESTACAO_LOCAL.md",
     "SOLICITACAO_FORNECEDOR.md",
     "DEPLOYMENT.md",
+    "PWA.md",
 }
 
 
@@ -1165,7 +1166,28 @@ def spa(path: str):
         raise HTTPException(404, "Arquivo não encontrado")
     candidate = (DIST / path).resolve()
     if candidate.is_relative_to(DIST.resolve()) and candidate.is_file():
+        if path == "index.html":
+            return FileResponse(candidate, headers={"Cache-Control": "no-cache"})
+        if path == "manifest.webmanifest":
+            return FileResponse(
+                candidate,
+                media_type="application/manifest+json",
+                headers={"Cache-Control": "no-cache"},
+            )
+        if path == "sw.js":
+            return FileResponse(
+                candidate,
+                media_type="application/javascript",
+                headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"},
+            )
         return FileResponse(candidate)
+    # Missing installation resources must never become successful HTML responses.
+    if (
+        candidate.suffix
+        or path in {"assets", "icons", "fonts"}
+        or path.startswith(("assets/", "icons/", "fonts/"))
+    ):
+        raise HTTPException(404, "Arquivo não encontrado")
     if (DIST / "index.html").is_file():
         return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
     raise HTTPException(404, "Interface ainda não compilada")

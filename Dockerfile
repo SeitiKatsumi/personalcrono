@@ -6,6 +6,7 @@ RUN pnpm install --frozen-lockfile
 COPY index.html tsconfig*.json vite.config.* ./
 COPY src ./src
 COPY public ./public
+COPY scripts/build-pwa.mjs ./scripts/build-pwa.mjs
 RUN pnpm build
 
 FROM python:3.13-slim-bookworm AS runtime

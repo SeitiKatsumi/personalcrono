@@ -1,5 +1,7 @@
 # Meu Personal Crono
 
+Instale no celular em `https://crono.meupersonalmais.com.br/instalar`. O Android usa a confirmação nativa quando disponível; iPhone e iPad recebem o guia de instalação pelo Safari. Veja [instalação PWA e limites offline](docs/PWA.md).
+
 Gestão de corridas, inscrições e cronometragem RFID com operação local sem internet e publicação revisada de resultados.
 
 ## Componentes

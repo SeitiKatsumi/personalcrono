@@ -9,13 +9,18 @@ import {
   Footer,
 } from "./public-pages";
 import { Empty } from "./ui";
+import UpdateNotice from "./pwa/UpdateNotice";
+import { InstallExperience, InstallPage } from "./pwa/InstallExperience";
 export default function App() {
   return (
     <BrowserRouter>
+      <UpdateNotice />
+      <InstallExperience />
       <Routes>
         <Route path="/" element={<PublicHome />} />
         <Route path="/eventos/:slug" element={<EventPublic />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/instalar" element={<InstallPage />} />
         <Route path="/admin/*" element={<Admin />} />
         <Route path="/privacidade" element={<Legal page="privacidade" />} />
         <Route path="/termos" element={<Legal page="termos" />} />

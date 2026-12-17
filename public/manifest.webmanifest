@@ -1,17 +1,36 @@
 {
+  "id": "/",
   "name": "Meu Personal Crono",
   "short_name": "Personal Crono",
-  "start_url": "/",
+  "description": "Eventos, inscrições, cronometragem RFID e resultados revisados de corridas.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "scope": "/",
+  "start_url": "/?source=pwa",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f5f7f5",
   "theme_color": "#073e2d",
-  "lang": "pt-BR",
+  "categories": ["sports", "productivity"],
+  "prefer_related_applications": false,
   "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "name": "Eventos e inscrições",
+      "short_name": "Eventos",
+      "url": "/?source=shortcut-eventos",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Painel da organização",
+      "short_name": "Organização",
+      "url": "/admin?source=shortcut-admin",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

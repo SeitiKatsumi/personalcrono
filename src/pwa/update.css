@@ -1,0 +1,39 @@
+.pwa-update-notice {
+  position: relative;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px max(20px, env(safe-area-inset-right)) 12px
+    max(20px, env(safe-area-inset-left));
+  border-bottom: 1px solid #c9dacd;
+  background: #edf5e9;
+  color: #164d36;
+  font-size: 13px;
+}
+.pwa-update-notice strong,
+.pwa-update-notice span {
+  display: block;
+}
+.pwa-update-notice span {
+  margin-top: 2px;
+  font-size: 12px;
+}
+.pwa-update-notice button {
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .pwa-update-notice {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .pwa-update-notice > div {
+    flex: 1;
+    min-width: 180px;
+  }
+  .pwa-update-notice button {
+    margin-left: 32px;
+  }
+}
